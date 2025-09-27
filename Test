@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verifikasi Keamanan</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+            text-align: center;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 90%;
+        }
+        
+        h1 {
+            font-size: 24px;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .yes-btn {
+            background: #ff4757;
+            color: white;
+        }
+        
+        .yes-btn:hover {
+            background: #ff3742;
+            transform: scale(1.05);
+        }
+        
+        .no-btn {
+            background: #2ed573;
+            color: white;
+        }
+        
+        .no-btn:hover {
+            background: #25c765;
+            transform: scale(1.05);
+        }
+        
+        .next-btn {
+            background: #3742fa;
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        
+        .next-btn:hover {
+            background: #2f36d8;
+            transform: scale(1.05);
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Halaman Pertama -->
+    <div id="page1" class="container">
+        <h1>🔒 Hei siapa anda, apakah anda itu robot?</h1>
+        <div class="buttons">
+            <button class="yes-btn" onclick="restartWebsite()">YES</button>
+            <button class="no-btn" onclick="showPage2()">NO</button>
+        </div>
+    </div>
+
+    <!-- Halaman Kedua -->
+    <div id="page2" class="container hidden">
+        <h1>✅ Oke saya percaya anda bukan robot!</h1>
+        <p>Terima kasih telah verifikasi. Klik tombol berikut untuk melanjutkan:</p>
+        <a href="https://youtu.be/dQw4w9WgXcQ?si=w0ROEWexBO-ZBqpF" class="next-btn" target="_blank">NEXT</a>
+    </div>
+
+    <script>
+        function showPage2() {
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.remove('hidden');
+        }
+
+        function restartWebsite() {
+            // Reload halaman ke awal
+            location.reload();
+        }
+
+        // Efek tambahan untuk tombol YES - pindah posisi acak saat dihover
+        document.querySelector('.yes-btn').addEventListener('mouseover', function() {
+            this.style.position = 'relative';
+            this.style.left = Math.random() * 50 - 25 + 'px';
+            this.style.top = Math.random() * 50 - 25 + 'px';
+        });
+    </script>
+</body>
+</html>
